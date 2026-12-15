@@ -1,0 +1,423 @@
+/* Rose palette scoped to public guest pages. */
+.sg-guest {
+    --sg-primary: #ac3156;
+    --sg-hover: #852641;
+    --sg-soft: #fcf5f1;
+    --sg-blush: #f6e3e7;
+    --sg-warm: #f6f4ec;
+    --sg-sage: #e4e9dd;
+    --sg-border: #eadedb;
+    --sg-footer: #423a36;
+    --sg-ink: #352f32;
+    --sg-muted: #6b6265;
+    --sg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    --color-pink-50: #fcf5f1;
+    --color-pink-100: #f6e3e7;
+    --color-pink-200: #ead0d8;
+    --color-pink-300: #dba4b4;
+    --color-pink-400: #c4788e;
+    --color-pink-500: #b66072;
+    --color-pink-600: #ac3156;
+    --color-pink-700: #852641;
+    --color-pink-800: #71243b;
+    --color-pink-900: #582233;
+
+    --color-stone-50: #faf8f5;
+    --color-stone-100: #f2eeea;
+    --color-stone-200: #e4dfd6;
+    --color-stone-300: #d8d1cc;
+    --color-stone-400: #93868a;
+    --color-stone-500: #776b70;
+    --color-stone-600: #6b6265;
+    --color-stone-700: #50464b;
+    --color-stone-800: #40373c;
+    --color-stone-900: #352f32;
+
+    background: #fffdfa;
+    color: var(--sg-ink);
+    font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+/* Subpages keep navbar offset; landing page hero sits flush under transparent navbar */
+.sg-guest > main { padding-top: 86px; }
+.sg-guest > main:has(.sg-hero) { padding-top: 0; }
+
+.sg-container,
+.sg-guest :is(.sg-public-list, .sg-public-detail) {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 24px;
+}
+
+.sg-guest main section[id] { scroll-margin-top: 100px; }
+
+/* ================= 1. Floating Morph Navbar ================= */
+.sg-guest .sg-navbar {
+    background: transparent;
+    border: 0;
+    pointer-events: none;
+}
+
+.sg-guest .sg-navbar .sg-nav-pill {
+    pointer-events: auto;
+    width: 100%;
+    max-width: 1200px;
+    height: 86px;
+    margin-inline: auto;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background-color: transparent;
+    transition:
+        max-width 420ms var(--sg-ease),
+        margin-top 420ms var(--sg-ease),
+        height 420ms var(--sg-ease),
+        padding 420ms var(--sg-ease),
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 360ms ease,
+        border-radius 420ms var(--sg-ease);
+}
+
+.sg-guest .sg-navbar.is-scrolled .sg-nav-pill {
+    max-width: 960px;
+    height: 66px;
+    margin-top: 12px;
+    padding-left: 22px;
+    padding-right: 12px;
+    border-radius: 9999px;
+    background-color: rgba(255, 253, 250, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: var(--sg-border);
+    box-shadow: 0 12px 32px rgba(53, 47, 50, 0.09), 0 2px 6px rgba(53, 47, 50, 0.04);
+}
+
+.sg-guest .sg-navbar img {
+    width: auto;
+    height: 52px;
+    max-height: 56px;
+    max-width: 210px;
+    object-fit: contain;
+    transition: height 320ms var(--sg-ease), max-height 320ms var(--sg-ease);
+}
+
+.sg-guest .sg-navbar.is-scrolled img {
+    height: 42px;
+    max-height: 44px;
+}
+
+.sg-guest .sg-brand-name {
+    color: var(--sg-hover);
+    font-size: 23px;
+    letter-spacing: -0.6px;
+    font-weight: 800;
+}
+
+.sg-guest .sg-brand-location { display: none; }
+
+.sg-guest [data-guest-section] {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--sg-muted);
+    transition: color 200ms ease;
+}
+
+.sg-guest [data-guest-section]:is(:hover, [aria-current="page"]) {
+    color: var(--sg-hover);
+}
+
+.sg-guest #desktopNav [data-guest-section]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 2px;
+    border-radius: 9999px;
+    background-color: var(--sg-primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 240ms var(--sg-ease);
+}
+
+.sg-guest #desktopNav [data-guest-section][aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+.sg-guest .sg-admin-login {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border: 1px solid var(--sg-primary);
+    border-radius: 9999px;
+    background: #fffdfa;
+    color: var(--sg-hover);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, min-height 300ms var(--sg-ease);
+}
+
+@media (min-width: 768px) {
+    .sg-guest .sg-admin-login {
+        display: inline-flex;
+    }
+}
+
+.sg-guest .sg-admin-login:hover {
+    background: var(--sg-soft);
+}
+
+.sg-guest .sg-navbar.is-scrolled .sg-admin-login {
+    background-color: var(--sg-primary);
+    border-color: var(--sg-primary);
+    color: #ffffff;
+    min-height: 40px;
+    padding: 0 20px;
+}
+
+.sg-guest .sg-navbar.is-scrolled .sg-admin-login:hover {
+    background-color: var(--sg-hover);
+    border-color: var(--sg-hover);
+}
+
+.sg-guest #mobileNav {
+    background: rgba(255, 253, 250, 0.96);
+    border-color: var(--sg-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.sg-guest #mobileNav [data-guest-section] { display: flex; }
+.sg-guest #mobileMenuButton { color: var(--sg-hover); border-color: var(--sg-border); }
+
+/* Toggle ikon menu vs close pada tombol mobile agar tidak muncul bersamaan */
+.sg-guest #mobileMenuButton #iconMenuClose {
+    display: none !important;
+}
+.sg-guest #mobileMenuButton #iconMenuOpen {
+    display: inline-block !important;
+}
+.sg-guest #mobileMenuButton[aria-expanded="true"] #iconMenuOpen {
+    display: none !important;
+}
+.sg-guest #mobileMenuButton[aria-expanded="true"] #iconMenuClose {
+    display: inline-block !important;
+}
+
+/* ================= 2. Hero Entrance & Choreographed SVG ================= */
+.sg-eyebrow {
+    display: inline-block;
+    margin: 0;
+    color: var(--sg-hover);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.sg-guest :is(.sg-hero h1, #kalkulator-widget h2, #resep-mpasi h2, #informasi-kesehatan h2, #aplikasi-mobile h2, .sg-page-heading h1, .sg-public-detail h1) {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    color: var(--sg-ink);
+}
+
+@keyframes sgFadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sgSvgRise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sgSvgPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.sg-hero-anim-1 { animation: sgFadeUp 540ms var(--sg-ease) 0ms both; }
+.sg-hero-anim-2 { animation: sgFadeUp 540ms var(--sg-ease) 80ms both; }
+.sg-hero-anim-3 { animation: sgFadeUp 540ms var(--sg-ease) 150ms both; }
+.sg-hero-anim-4 { animation: sgFadeUp 540ms var(--sg-ease) 210ms both; }
+.sg-hero-art    { animation: sgFadeUp 540ms var(--sg-ease) 100ms both; }
+.sg-art-note    { animation: sgFadeUp 520ms var(--sg-ease) 420ms both; }
+.sg-art-caption { animation: sgFadeUp 520ms var(--sg-ease) 480ms both; }
+
+.sg-svg-sun,
+.sg-svg-hill,
+.sg-svg-family,
+.sg-svg-leaf-l,
+.sg-svg-leaf-r,
+.sg-svg-heart,
+.sg-svg-spark {
+    transform-box: fill-box;
+    transition: transform 380ms var(--sg-ease);
+}
+
+.sg-svg-sun    { transform-origin: center; animation: sgSvgPop 480ms var(--sg-ease) 140ms both; }
+.sg-svg-hill   { transform-origin: bottom center; animation: sgSvgRise 520ms var(--sg-ease) 140ms both; }
+.sg-svg-family { transform-origin: bottom center; animation: sgSvgRise 600ms var(--sg-ease) 220ms both; }
+.sg-svg-leaf-l { transform-origin: 70% 90%; animation: sgSvgPop 500ms var(--sg-ease) 300ms both; }
+.sg-svg-leaf-r { transform-origin: 30% 90%; animation: sgSvgPop 500ms var(--sg-ease) 340ms both; }
+.sg-svg-heart  { transform-origin: center; animation: sgSvgPop 440ms var(--sg-ease) 410ms both; }
+.sg-svg-spark  { transform-origin: center; animation: sgSvgPop 440ms var(--sg-ease) 460ms both; }
+
+/* Gentle hover micro-motion (no infinite loops) */
+.sg-hero-art:hover .sg-svg-leaf-l { transform: rotate(-2.5deg); }
+.sg-hero-art:hover .sg-svg-leaf-r { transform: rotate(2.5deg); }
+.sg-hero-art:hover .sg-svg-heart  { transform: translateY(-4px) scale(1.06); }
+.sg-hero-art:hover .sg-svg-sun    { transform: translate(3px, -3px); }
+.sg-hero-art:hover .sg-svg-spark  { transform: rotate(20deg) scale(1.1); }
+
+/* ================= 3. Calculator Sliding Pill & Z-Score ================= */
+.sg-gender-pill {
+    transition: transform 280ms var(--sg-ease);
+}
+
+.sg-gender[data-active="girl"] .sg-gender-pill {
+    transform: translateX(100%);
+}
+
+#zScoreMarker {
+    transition: left 620ms var(--sg-ease), opacity 260ms ease;
+}
+
+@keyframes sgStatusPop {
+    0%   { transform: scale(0.97); }
+    60%  { transform: scale(1.018); }
+    100% { transform: scale(1); }
+}
+
+#statusCard.is-updated {
+    animation: sgStatusPop 360ms var(--sg-ease);
+}
+
+/* ================= 4. Cards & Placeholder Art ================= */
+.sg-guest :is(.sg-recipe-card, .sg-article-card) {
+    min-width: 0;
+    border-color: #e4dfd6;
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+.sg-guest .sg-card-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee2d1;
+}
+
+.sg-guest :is(#recipeGrid, #resep-mpasi .grid) > :nth-child(3n+2) .sg-card-media { background: #f0dfc3; }
+.sg-guest :is(#recipeGrid, #resep-mpasi .grid) > :nth-child(3n+3) .sg-card-media { background: #e1e7d9; }
+
+.sg-guest .sg-article-card > .sg-card-media { background: var(--sg-blush); }
+.sg-guest :is(#informasi-kesehatan .grid) > :nth-child(3n+2) .sg-article-card > .sg-card-media { background: var(--sg-soft); }
+.sg-guest :is(#informasi-kesehatan .grid) > :nth-child(3n+3) .sg-article-card > .sg-card-media { background: #e8ede3; }
+
+.sg-placeholder-art {
+    width: 100%;
+    max-width: 260px;
+    height: 175px;
+}
+
+.sg-guest .sg-card-nutrition {
+    background: var(--sg-soft);
+    border-color: var(--sg-border);
+}
+
+/* ================= 5. Scroll Reveal (Progressive Enhancement) ================= */
+.sg-js [data-reveal] {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 500ms var(--sg-ease), transform 500ms var(--sg-ease);
+    transition-delay: var(--sg-delay, 0ms);
+}
+
+.sg-js [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= 6. Subpages (Public List & Detail) ================= */
+.sg-guest :is(.sg-public-list, .sg-public-detail) { padding-top: 36px; padding-bottom: 72px; }
+.sg-page-heading { padding: 36px 40px; border: 1px solid var(--sg-border); border-radius: 24px; background: var(--sg-soft); }
+.sg-back-link { display: flex; width: fit-content; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 18px; color: var(--sg-hover); font-size: 14px; font-weight: 600; }
+.sg-back-link:hover { color: var(--sg-primary); }
+.sg-page-heading h1 { margin: 12px 0; font-size: clamp(32px, 3.5vw, 44px); line-height: 1.25; letter-spacing: -1px; }
+.sg-page-heading > p:last-child { max-width: 690px; margin-top: 8px; color: var(--sg-muted); font-size: 15px; line-height: 1.8; }
+.sg-guest .sg-recipe-filters { border-color: var(--sg-border); border-radius: 20px; }
+.sg-guest :is(.sg-recipe-filters h2, .sg-public-detail h2) { font-family: inherit; font-size: 18px; font-weight: 700; letter-spacing: 0; }
+.sg-guest #recipeListTitle { font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; }
+.sg-guest .sg-public-detail > article { border-radius: 24px; border-color: var(--sg-border); }
+.sg-detail-media { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sg-guest .sg-detail-recipe { background: #eee2d1; }
+.sg-detail-article { min-height: 220px; background: var(--sg-blush); }
+.sg-detail-media .sg-placeholder-art { height: 220px; max-width: 340px; }
+.sg-public-detail h1 { font-size: clamp(30px, 3.5vw, 42px); line-height: 1.25; overflow-wrap: anywhere; }
+.sg-public-detail :is(p, li) { overflow-wrap: anywhere; }
+.sg-guest .sg-public-detail > a { min-height: 44px; border-color: #c9b1b6; border-radius: 99px; }
+.sg-guest .sg-public-list nav [aria-current=page] > span { background: var(--sg-blush); color: var(--sg-hover); border-color: var(--sg-border); }
+
+/* ================= 7. Footer & Accessibility ================= */
+.sg-guest .sg-footer { background: var(--sg-footer); color: #ffffff; border: 0; }
+.sg-footer-brand img { width: 42px; height: 42px; border-radius: 9999px; background: #fffdfa; padding: 3px; object-fit: contain; }
+.sg-guest :is(a, button, input, select):focus-visible { outline: 3px solid var(--sg-hover); outline-offset: 3px; }
+.sg-skip { position: absolute; top: -100px; left: 16px; z-index: 200; padding: 10px 16px; border: 1px solid var(--sg-border); border-radius: 12px; background: #ffffff; color: var(--sg-hover); font-size: 14px; font-weight: 700; }
+.sg-skip:focus { top: 12px; }
+
+/* ================= 8. Responsive Adjustments ================= */
+@media (max-width: 767px) {
+    .sg-guest > main { padding-top: 76px; }
+    .sg-guest > main:has(.sg-hero) { padding-top: 0; }
+    .sg-guest .sg-navbar .sg-nav-pill { height: 76px; }
+    .sg-guest .sg-navbar.is-scrolled .sg-nav-pill {
+        height: 60px;
+        margin-top: 8px;
+        padding-left: 16px;
+        padding-right: 10px;
+        border-radius: 20px;
+    }
+    .sg-guest .sg-navbar img { height: 42px; max-height: 44px; }
+    .sg-guest .sg-navbar.is-scrolled img { height: 36px; max-height: 38px; }
+    .sg-guest .sg-brand-name { font-size: 20px; }
+    .sg-guest main section[id] { scroll-margin-top: 86px; }
+    .sg-placeholder-art { height: 115px; }
+    .sg-page-heading { padding: 28px; }
+}
+
+@media (max-width: 480px) {
+    .sg-container,
+    .sg-guest :is(.sg-public-list, .sg-public-detail) { padding-inline: 16px; }
+    .sg-guest :is(.sg-recipe-card, .sg-article-card) { border-radius: 16px; }
+    .sg-placeholder-art { height: 95px; }
+    .sg-page-heading { padding: 20px; }
+    .sg-guest .sg-recipe-filters :is(input, select) { font-size: 16px; }
+}
+
+/* ================= 9. Reduced Motion ================= */
+@media (prefers-reduced-motion: reduce) {
+    html:has(.sg-guest),
+    .sg-guest *,
+    .sg-guest *::before,
+    .sg-guest *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+    .sg-js [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+    .sg-guest :is(.sg-recipe-card, .sg-article-card):is(:hover, :focus-within) {
+        transform: none;
+    }
+}

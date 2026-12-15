@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+@import './guest-redesign.css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/* StunGuard brand = palet halaman guest (pink-600/pink-700). */
+@theme {
+    --color-brand: #D6285A;
+    --color-brand-hover: #b81f4a;
+    --color-brand-canvas: #fffbfc;
+    --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Material Symbols lokal, tetap menggunakan class lama di halaman guest. */
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-style: normal;
+    font-weight: 500;
+    line-height: 1;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    display: inline-block;
+    vertical-align: middle;
+    white-space: nowrap;
+    direction: ltr;
+    letter-spacing: normal;
+    text-transform: none;
+    font-feature-settings: 'liga';
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+}
