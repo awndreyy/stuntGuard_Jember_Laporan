@@ -1,0 +1,26 @@
+name: ShoppingCart CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: standardisasi-coding-project/package-lock.json
+      - run: npm ci
+        working-directory: standardisasi-coding-project
+      - run: npm run lint
+        working-directory: standardisasi-coding-project
+      - run: npm run format:check
+        working-directory: standardisasi-coding-project
+      - run: npm run test:coverage
+        working-directory: standardisasi-coding-project
